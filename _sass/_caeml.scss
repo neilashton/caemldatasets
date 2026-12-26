@@ -960,6 +960,15 @@ summary,
 .split-table {
   min-width: 740px;
 
+  th,
+  td {
+    padding-inline: 0.75rem;
+  }
+
+  td:nth-child(2) {
+    white-space: nowrap;
+  }
+
   th code {
     padding: 0;
     color: inherit;
