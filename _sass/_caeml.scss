@@ -958,7 +958,14 @@ summary,
 }
 
 .split-table {
-  min-width: 760px;
+  min-width: 740px;
+
+  th code {
+    padding: 0;
+    color: inherit;
+    background: transparent;
+    white-space: nowrap;
+  }
 }
 
 .format-chip {
