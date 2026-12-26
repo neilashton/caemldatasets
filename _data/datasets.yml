@@ -806,6 +806,114 @@
     compatibility_note: "Use the exact (case_id, raw_point_id) pair to omit rows from the corresponding native volume VTU. Coordinates are diagnostic only; do not use coordinate rounding, nearest-neighbour matching or a geometric tolerance to redefine row identity."
     files_url: https://huggingface.co/datasets/nvidia/HiLiftAeroML/tree/main/data_quality
     manifest_url: https://huggingface.co/datasets/nvidia/HiLiftAeroML/blob/main/data_quality/volume_zero_fill_raw_point_ids_all1800_manifest.json
+  official_splits:
+    release_date: "2026-07-06"
+    summary: "The table shows case counts for all 14 official splits. Each case pairs one aircraft geometry with one angle of attack. The full split samples individual cases, so a geometry can appear in more than one partition at different angles. The geometry splits keep all ten angles for each geometry together."
+    public_cases: 1800
+    unavailable_cases: 0
+    coverage_note: "The smaller training sets are nested. Each retains the validation and test cases of its parent split (full or geometry)."
+    provenance_note: "The three single-angle splits use the same 126 training, 18 validation and 36 test geometries as the geometry split."
+    manifest_url: https://huggingface.co/datasets/nvidia/HiLiftAeroML/resolve/main/splits/manifest.json
+    manifest_size: "411.5 kB"
+    manifest_sha256: "0a8bb68654bc67ba705598c0530b8edfe4bc17263788a71f340f697e5c5fb557"
+    files_url: https://huggingface.co/datasets/nvidia/HiLiftAeroML/tree/main/splits
+    files_description: "Manifest, generation scripts and stall onset figure · Hugging Face"
+    documentation_url: https://huggingface.co/datasets/nvidia/HiLiftAeroML/resolve/main/splits/README.pdf
+    documentation_size: "159 kB"
+    regimes:
+      - name: full
+        type: In-distribution
+        train: 1260
+        val: 180
+        test: 360
+        purpose: "Random sample of cases across all geometries and angles"
+      - name: medium
+        type: In-distribution
+        train: 510
+        val: 180
+        test: 360
+        purpose: "Train on 510 cases from the full training set"
+      - name: scarce
+        type: In-distribution
+        train: 210
+        val: 180
+        test: 360
+        purpose: "Train on 1/6 of the full training set"
+      - name: super_scarce
+        type: In-distribution
+        train: 35
+        val: 180
+        test: 360
+        purpose: "Train on 1/36 of the full training set"
+      - name: geometry
+        type: In-distribution
+        train: 1260
+        val: 180
+        test: 360
+        purpose: "Test on unseen geometries after training on 126 geometries"
+      - name: geometry_medium
+        type: In-distribution
+        train: 510
+        val: 180
+        test: 360
+        purpose: "Train on 51 geometries at all ten angles"
+      - name: geometry_scarce
+        type: In-distribution
+        train: 210
+        val: 180
+        test: 360
+        purpose: "Train on 21 geometries at all ten angles"
+      - name: geometry_super_scarce
+        type: In-distribution
+        train: 40
+        val: 180
+        test: 360
+        purpose: "Train on four geometries at all ten angles"
+      - name: single_aoa_4
+        type: In-distribution
+        train: 126
+        val: 18
+        test: 36
+        purpose: "Test on unseen geometries at 4° (pre-stall)"
+      - name: single_aoa_12
+        type: In-distribution
+        train: 126
+        val: 18
+        test: 36
+        purpose: "Test on unseen geometries at 12° (mid-range)"
+      - name: single_aoa_22
+        type: In-distribution
+        train: 126
+        val: 18
+        test: 36
+        purpose: "Test on unseen geometries at 22° (post-stall)"
+      - name: aoa
+        type: Out-of-distribution
+        train: 788
+        val: 112
+        test: 900
+        purpose: "Train at 4°–12° and test at 14°–22°"
+      - name: deflection
+        type: Out-of-distribution
+        train: 1260
+        val: 180
+        test: 360
+        purpose: "Test on the 20% of geometries with the highest mean flap and slat deflection"
+      - name: stall
+        type: Out-of-distribution
+        train: 942
+        val: 135
+        test: 723
+        purpose: "Train on pre-stall cases and test from stall onset onwards"
+    example: |
+      import json
+      from pathlib import Path
+
+      manifest = json.loads(Path("manifest.json").read_text())
+      split = "geometry"
+      train_ids = manifest[f"{split}_train"]
+      val_ids = manifest[f"{split}_val"]
+      test_ids = manifest[f"{split}_test"]
   download_groups:
     - id: summary
       label: Summary and splits
